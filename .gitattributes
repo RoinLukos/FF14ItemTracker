@@ -1,0 +1,9 @@
+# 一般文字檔：進版控統一存 LF，checkout 時也用 LF
+* text=auto eol=lf
+
+# Markdown：統一 LF
+*.md text eol=lf
+
+# 唯一的例外：這份進度文件本機就是 CRLF（5,554 個 CRLF），保持 CRLF，
+# 否則換行轉換會讓它每次都變成整份差異。
+docs/WORK_STATUS.md text eol=crlf

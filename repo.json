@@ -1,0 +1,31 @@
+[
+  {
+    "Author": "RoinLukos",
+    "Name": "FF14 Item Tracker",
+    "InternalName": "FF14ItemTracker",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "Right-click an inventory item to track it. Tracked items are listed with NQ, HQ and a combined total, counted across the four main inventory bags and the 18 crystal slots (Inventory1-4 + Crystals); armory boards, saddle bags, retainer and Free Company inventories are not counted. Counts refresh from inventory events (throttled to one rescan per 400ms). Empty crystal slots can be pre-tracked and entries stay in the list at quantity 0. A read-only window shows the item icon, name, NQ, HQ and total with a per-row untrack button; its size and column widths adapt to the content. /itracker rescans and writes the entry count and grand total to the Dalamud log, /itracker ui opens or closes the window; nothing is ever printed in the game chat window. The list lives in memory only: it is never saved to a config file and it is cleared on logout.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/RoinLukos/FF14ItemTracker",
+    "Punchline": "Right-click to track inventory items in FFXIV",
+    "Changelog": "0.1.0\n- Track items from the inventory right-click menu (the entry is marked with a boxed 'I'); adding a tracked item opens the list window automatically\n- Counts NQ, HQ and a combined total across Inventory1-4 and the 18 crystal slots; armory boards, saddle bags, retainer and Free Company inventories are not counted; crystals have no HQ variant, so their HQ column stays 0\n- Empty crystal slots can be pre-tracked through a confirmation dialog; tracked entries are kept at quantity 0 instead of being dropped\n- Read-only window: item icon, name, NQ, HQ and total over a translucent background, with a per-row untrack button\n- Window size and the five column widths adapt to the longest item name and the number of rows\n- Counts refresh from inventory events, throttled to one rescan per 400ms; /itracker forces a rescan and writes the entry count and grand total to the Dalamud log, /itracker ui toggles the window\n- Nothing is printed in the game chat window: all messages go to the Dalamud log\n- The list is kept in memory only: it is never written to a config file and it is cleared on logout",
+    "Tags": [
+      "inventory",
+      "tracker",
+      "ui"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "DalamudApiLevel": 13,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "AcceptsFeedback": true,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/RoinLukos/FF14ItemTracker/releases/download/v0.1.0/FF14ItemTracker.zip",
+    "DownloadLinkUpdate": "https://github.com/RoinLukos/FF14ItemTracker/releases/download/v0.1.0/FF14ItemTracker.zip"
+  }
+]

@@ -1,0 +1,48 @@
+<Project>
+
+  <!--
+    這是範例檔，本身不會生效，也不會被 MSBuild 讀取。
+
+    用法：把本檔「複製」成專案根目錄的 `Directory.Build.props`，再依你本機的 Dalamud
+    位置調整下面的路徑。倉庫刻意不把 `Directory.Build.props` 納入版控（見 .gitignore），
+    因為它記錄的是每個人自己電腦上的路徑。
+    請不要把別人的路徑照抄進來，也不要從別處搬一份現成的 `Directory.Build.props` 進倉庫。
+  -->
+
+  <!--
+    為什麼只設 DALAMUD_HOME，不設 DalamudLibPath？
+
+    Dalamud.NET.Sdk 13.0.0 的 Sdk/Sdk.props 會先無條件把 DalamudLibPath 設成
+    %APPDATA%\XIVLauncher\addon\Hooks\dev\（Windows），它保留的唯一覆蓋點是最後一條：
+    DALAMUD_HOME 非空時改用 $(DALAMUD_HOME)/。
+    所以在 Directory.Build.props 裡直接設 DalamudLibPath 會被蓋掉，要蓋只能蓋 DALAMUD_HOME。
+  -->
+
+  <PropertyGroup>
+
+    <!--
+      什麼時候需要設 DALAMUD_HOME？
+      1. 你的 Dalamud 不在上面那個預設位置（例如使用自訂啟動器）。
+      2. 預設的 dev 目錄缺少 Dalamud.Bindings.ImGui / ImPlot / ImGuizmo 這三顆元件，
+         建置時會報 MSB3245。那種情況下要指向有這三顆元件的完整 runtime 目錄。
+
+      每一行都有 Exists 條件保護：路徑不存在時條件不成立，等於不設 DALAMUD_HOME，
+      SDK 會回到它的預設位置，不會把建置弄壞。
+    -->
+
+    <!-- 一般狀況（XIVLauncher）：這行已經幫你把 XIVLauncher 的 dev 目錄設好，
+         目錄存在才會生效，其值與 SDK 的預設值相同，所以留著不會有副作用。 -->
+    <DALAMUD_HOME Condition="Exists('$(APPDATA)\XIVLauncher\addon\Hooks\dev\Dalamud.dll')">$(APPDATA)\XIVLauncher\addon\Hooks\dev</DALAMUD_HOME>
+
+    <!-- 使用自訂啟動器時：把下面範例裡的兩個 YOUR_DALAMUD_DIR 換成你本機實際存在的目錄
+         （裡面要有 Dalamud.dll 與 Dalamud.Bindings.ImGui.dll，例如某個啟動器底下的 Injector 目錄），
+         取消註解，然後把上面那行註解掉。
+    <DALAMUD_HOME Condition="Exists('YOUR_DALAMUD_DIR\Dalamud.dll') And Exists('YOUR_DALAMUD_DIR\Dalamud.Bindings.ImGui.dll')">YOUR_DALAMUD_DIR</DALAMUD_HOME>
+    -->
+
+    <!-- 建置時 SDK 會印出一行 "Dalamud.NET.Sdk: root at <目錄>/"，
+         那就是你實際用到的 Dalamud 參考目錄，可用來確認這裡的設定有沒有生效。 -->
+
+  </PropertyGroup>
+
+</Project>

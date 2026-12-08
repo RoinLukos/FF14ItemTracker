@@ -1,0 +1,52 @@
+# 建置產物（bin/ 與 obj/ 排任何層級：src、tests、tools 下面的都涵蓋）
+bin/
+obj/
+*.binlog
+
+# NuGet 還原產物（注意：packages.lock.json 是相依鎖定檔，必須提交，不得排除）
+*.nuget.props
+*.nuget.targets
+
+# Visual Studio / Rider / VS Code 的個人設定
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# 本機執行期與除錯產物
+*.log
+*.bak
+*.orig
+*.rej
+*.cache
+TestResults/
+publish/
+
+# DalamudPackager 輸出：Release 建置會產生 latest.zip，發布時走 GitHub Release 資產，不進版控
+# ⚠ *.zip 是「任何層級」的全域規則。以後倉庫若要放必須提交的 zip（例如圖示包），
+#   就要把這行收斂成只有 latest.zip。
+latest.zip
+*.zip
+
+# 私人設定與憑證（本專案目前沒有這類檔案，這條是防呆）
+.env
+*.pfx
+*.key
+*.pem
+
+# 本機專用 MSBuild 設定：指向每個人自己的 Dalamud runtime（DALAMUD_HOME），內含本機路徑，不得提交。
+# 範例檔 Directory.Build.props.example 則相反，它必須提交。
+Directory.Build.props
+
+# 研究與暫存區：第三方上游原始碼、改前備份、探針輸出、本機恢復 log，不得公開
+temp/
+
+# 以下這些必須留在版控，不得因為方便而整批排除：
+#   .gitignore  .gitattributes  README.md  repo.json  Directory.Build.props.example
+#   src/  docs/  tests/  tools/  packages.lock.json
+# docs/、tests/、tools/ 要不要放進公開倉庫由發布階段的檔案清單決定，
+# 不要用 .gitignore 的規則去擋它們。

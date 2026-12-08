@@ -1,0 +1,21 @@
+<Project Sdk="Dalamud.NET.Sdk/13.0.0">
+
+  <!--
+    正式插件骨架（階段 3）。
+    DalamudLibPath 由專案根的 Directory.Build.props（DALAMUD_HOME）指定，這裡不寫任何本機絕對路徑。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows7.0</TargetFramework>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <AssemblyName>FF14ItemTracker</AssemblyName>
+    <RootNamespace>FF14ItemTracker</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Author>RoinLukos</Author>
+    <Name>FF14 Item Tracker</Name>
+    <Punchline>Right-click to track inventory items in FFXIV</Punchline>
+    <Description>Right-click an inventory item to track it. /itracker lists tracked items with NQ, HQ and total counts taken from the four main inventory bags, refreshed through inventory events. The list lives in memory only: it is never saved to the plugin config file and it is cleared on logout.</Description>
+    <RepoUrl>https://github.com/RoinLukos/FF14ItemTracker</RepoUrl>
+  </PropertyGroup>
+
+</Project>
