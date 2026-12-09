@@ -11,8 +11,7 @@
     "Changelog": "0.1.0\n- Track items from the inventory right-click menu (the entry is marked with a boxed 'I'); adding a tracked item opens the list window automatically\n- Counts NQ, HQ and a combined total across Inventory1-4 and the 18 crystal slots; armory boards, saddle bags, retainer and Free Company inventories are not counted; crystals have no HQ variant, so their HQ column stays 0\n- Empty crystal slots can be pre-tracked through a confirmation dialog; tracked entries are kept at quantity 0 instead of being dropped\n- Read-only window: item icon, name, NQ, HQ and total over a translucent background, with a per-row untrack button\n- Window size and the five column widths adapt to the longest item name and the number of rows\n- Counts refresh from inventory events, throttled to one rescan per 400ms; /itracker forces a rescan and writes the entry count and grand total to the Dalamud log, /itracker ui toggles the window\n- Nothing is printed in the game chat window: all messages go to the Dalamud log\n- The list is kept in memory only: it is never written to a config file and it is cleared on logout",
     "Tags": [
       "inventory",
-      "tracker",
-      "ui"
+      "tracker"
     ],
     "CategoryTags": [
       "utility"
